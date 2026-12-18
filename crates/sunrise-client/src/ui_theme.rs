@@ -269,7 +269,19 @@ impl Cache {
     /// be uploaded before those quads draw. What could never fit is refused without forgetting:
     /// starting over would not make room for it.
     fn place(&mut self, atlas: &HudAtlas, w: u32, h: u32) -> Option<(u32, u32, Rect)> {
-        let region = Self::region(atlas)?;
+        let Some(region) = Self::region(atlas) else {
+            // The log tells which way a screen lost its text and corners (#1459): no region, a
+            // full one (below) or patches past the texture (`HudRenderer::upload_patches`).
+            static MISSING: std::sync::Once = std::sync::Once::new();
+            MISSING.call_once(|| {
+                log::warn!(
+                    "interface text: the {}x{} atlas has no region for it",
+                    atlas.width,
+                    atlas.height
+                );
+            });
+            return None;
+        };
         if w > region.w || h > region.h {
             return None;
         }
@@ -284,6 +296,15 @@ impl Cache {
         }
         if y + h > region.h || w > region.w {
             self.full_at = Some(crate::hud::patched_frames());
+            static FULL: std::sync::Once = std::sync::Once::new();
+            FULL.call_once(|| {
+                log::info!(
+                    "interface text: its {}x{} region filled up with {} pieces and starts over",
+                    region.w,
+                    region.h,
+                    self.entries.len()
+                );
+            });
             return None;
         }
         self.shelf = (x + w + 1, y, row.max(h));
