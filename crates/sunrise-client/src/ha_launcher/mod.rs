@@ -392,6 +392,10 @@ pub fn run(app: AndroidApp, home: PathBuf) {
     use winit::event_loop::EventLoop;
     use winit::platform::android::EventLoopBuilderExtAndroid;
     backend::initialize(home.clone());
+    // The launcher's process never reaches the game's entry, which loads the language: an account
+    // error showed its key (#1464). English, as the launcher's own text is.
+    sunrise_game_data::lang::install_crate_files(sunrise_hooks::lang::engine::all());
+    sunrise_game_data::lang::set(sunrise_game_data::lang::Language::load(&[], "en_us"));
     APP.with(|slot| *slot.borrow_mut() = Some(app.clone()));
     let mut launcher = launcher::Launcher::new(home);
     let result = EventLoop::builder()
