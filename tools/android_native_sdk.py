@@ -390,10 +390,13 @@ def patched(set_id: str, mixins: list[dict], folder: Path, commit: str, abi: str
         dest = folder / f"{set_id}-patched-{name}"
         shutil.copytree(Path(result["dir"]) / name, dest)
         # The generator re-exports every module of the copied ones, a test module too (`native_hooks`'s
-        # `*_tests`, `#![cfg(test)]` inside), which the game built for a phone doesn't have.
+        # `*_tests`, `#![cfg(test)]` inside), which the game built for a phone doesn't have. The game's own
+        # `game_tests` and `register_game_tests` (vanilla's game-test framework) are no such thing and stay: left
+        # out, a mod with a row in sunrise-gameplay's server code failed ("unresolved import
+        # `server_side::game_tests`", No Way 1.4.1, 2026-12-19).
         lib = dest / "src" / "lib.rs"
         kept = [line for line in lib.read_text(encoding="utf-8").splitlines(keepends=True)
-                if not re.fullmatch(r"\s*pub use ::sunrise_\w+(::\w+)*_tests;\s*", line)]
+                if not TEST_MODULE.fullmatch(line)]
         lib.write_bytes(game_calls("".join(kept)).encode("utf-8"))
         text = "".join(f.read_text(encoding="utf-8") for f in (dest / "src").rglob("*.rs"))
         package_name = f"smod-{set_id}-patched-{name}"
@@ -431,6 +434,8 @@ def patched(set_id: str, mixins: list[dict], folder: Path, commit: str, abi: str
     return result["installs"], crates
 
 
+# A patch crate's re-export of one of the game's test modules (`patched` leaves these out).
+TEST_MODULE = re.compile(r"\s*pub use ::sunrise_\w+(::\w+)*(?<!game)_tests;\s*")
 HORIZON_CRATE = re.compile(r"\bhorizon_(?=[a-z])")
 # Horizon's mod API names over Sunrise's (tools/android_compat/starling_compat.rs), put in a mod made for Horizon.
 COMPAT = ROOT / "tools" / "android_compat" / "starling_compat.rs"
