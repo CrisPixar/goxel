@@ -578,6 +578,24 @@ impl Renderer {
             true,
             Some(alpha_blend),
         );
+        // Blended as the translucent terrain is, over nothing (its alpha is 1): the one pipeline
+        // state in which these drivers are known to keep the terrain's colours.
+        let solid_plain = flat::is_old_powervr_gl(&adapter.get_info()).then(|| {
+            log::info!(
+                "Starling renderer: old PowerVR driver, solid terrain through its plain shader"
+            );
+            pipeline(
+                "Terrain solid (plain)",
+                "vs_terrain",
+                "fs_solid_plain",
+                &terrain_buffers,
+                tri,
+                Some(wgpu::Face::Back),
+                true,
+                true,
+                Some(alpha_blend),
+            )
+        });
         let translucent_mark = pipeline(
             "Terrain translucent HDR mark",
             "vs_terrain",
@@ -2527,6 +2545,7 @@ impl Renderer {
             solid_split,
             solid_paths,
             solid_settled_single,
+            solid_plain,
             settled_single_on: true,
             settled_single_active: false,
             solid_paths_sdr,

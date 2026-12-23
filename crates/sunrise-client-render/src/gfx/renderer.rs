@@ -59,6 +59,8 @@ pub struct Renderer {
     /// Cheaper pipelines for those two passes, on Adreno's Vulkan (`solid_paths`).
     pub(crate) solid_paths: Option<solid_paths::SolidPaths>,
     pub(crate) solid_settled_single: Option<wgpu::RenderPipeline>,
+    /// The solid terrain on PowerVR's old OpenGL ES drivers (terrain.wgsl's `fs_solid_plain`).
+    pub(crate) solid_plain: Option<wgpu::RenderPipeline>,
     pub(crate) settled_single_on: bool,
     pub settled_single_active: bool,
     pub(crate) solid_paths_sdr: Option<solid_paths::SolidPaths>,

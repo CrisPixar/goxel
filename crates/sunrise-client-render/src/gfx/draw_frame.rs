@@ -2810,8 +2810,15 @@ impl Renderer {
                 && solid_paths::can_use_settled(&self.origins, self.texture_filtering)
         });
         self.settled_single_active = settled_single.is_some();
+        // It has no flat draws, whose solid pipelines read other vertices (`flat::supported`).
+        let plain = self
+            .solid_plain
+            .as_ref()
+            .filter(|_| !hdr && !flat_frame && frame.emissive_layers.is_empty());
         let solid_pipeline = material.map_or(
-            settled_single.unwrap_or_else(|| self.solid.get(hdr)),
+            settled_single
+                .or(plain)
+                .unwrap_or_else(|| self.solid.get(hdr)),
             |(m, _)| &m.solid,
         );
         // Two solid passes only where a discard costs the GPU its hidden surface
