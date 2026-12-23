@@ -380,7 +380,12 @@ impl<'a> Draw<'a> {
             source: wgpu::ShaderSource::Wgsl(source.into()),
         });
         let mut entries = vec![];
-        for binding in 0..if terrain { 13 } else { 8 } {
+        // The entity shader's map pages follow its own eight (map_pages.rs).
+        for binding in 0..if terrain {
+            13
+        } else {
+            8 + crate::hud::MAP_PAGE_COUNT as u32
+        } {
             let sampler = if terrain {
                 binding == 2 || binding == 4
             } else {
