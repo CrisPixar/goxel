@@ -516,9 +516,10 @@ fn translate(
         private,
     } = varyings::assign(&v, &f, &mut errors);
 
+    // Combined terrain reserves the first location after the pack varyings for `hz_cutout`.
     let prepass_uv = gbuffers
         .filter(|g| g.prepass_uv)
-        .map(|_| locations.len() as u32);
+        .map(|_| locations.len() as u32 + u32::from(parts.is_some()));
 
     // Terrain's fade input is supplied without a pack declaration. Inject it only when
     // the renderer provides the actual value; other geometry and authored globals keep
@@ -2993,6 +2994,22 @@ in VertexData {{ {member} }} vIn;
         )
         .unwrap_or_else(|e| panic!("{e:?}"));
         assert_eq!(p.interface.prepass_uv, Some(16));
+
+        let combined = GbuffersInputs {
+            parts: Some(Parts {
+                solid: "true".into(),
+                cutout_alpha_test: AlphaTest::parse("GREATER 0.1").unwrap(),
+            }),
+            ..game
+        };
+        let p = translate_gbuffers(
+            &preprocess(&pack, "gbuffers_terrain.vsh", &m),
+            &preprocess(&pack, "gbuffers_terrain.fsh", &m),
+            Target::Buffers,
+            &combined,
+        )
+        .unwrap_or_else(|e| panic!("{e:?}"));
+        assert_eq!(p.interface.prepass_uv, Some(17));
     }
 
     #[test]

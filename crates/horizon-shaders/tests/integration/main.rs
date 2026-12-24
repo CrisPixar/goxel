@@ -17,6 +17,7 @@ mod real_packs;
 mod reversed_culling_feature;
 mod signed_builtin_indices;
 mod stage_local_reachability;
+mod starling_visuals;
 mod terrain_fade;
 mod uniform_initial_values;
 
