@@ -552,6 +552,7 @@ pub struct Mips {
 pub struct FinalTarget {
     pub size: [u32; 2],
     pub view: wgpu::TextureView,
+    pub upscale_group: wgpu::BindGroup,
 }
 
 pub struct Targets {
