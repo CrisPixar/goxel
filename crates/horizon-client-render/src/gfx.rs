@@ -13580,6 +13580,11 @@ mod tests {
         assert!(!offered(&vulkan, counts, compute, 8, false, None));
         assert!(!offered(&gl, counts, compute, 8, true, None));
         assert!(!offered(&intel, counts, compute, 8, true, None));
+        // Metal splits solid terrain in two passes, so flat draws off (`HORIZON_FLAT_DRAWS=0`)
+        // must not offer it there either.
+        let mut metal = adapter(wgpu::DeviceType::DiscreteGpu);
+        metal.backend = wgpu::Backend::Metal;
+        assert!(!offered(&metal, counts, compute, 8, true, None));
         assert!(offered(&dx12, counts, compute, 8, true, None));
         assert!(!offered(&dx12, counts, compute, 8, true, Some(usize::MAX)));
         // The settings offer it there, but not on a software adapter (WARP, lavapipe),

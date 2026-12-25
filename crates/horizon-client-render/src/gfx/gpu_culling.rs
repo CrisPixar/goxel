@@ -528,6 +528,10 @@ pub(super) fn supported(
     flat_min_sections: Option<usize>,
 ) -> bool {
     super::translucent_batchable(info, multi_draw)
+        // Solid terrain's two passes (`splits_solid`) can't read the GPU's count draws: the
+        // frame asserts GPU culling is never offered there. Flat draws off leaves no flat
+        // threshold to exclude it, so this gate does.
+        && !super::splits_solid(info)
         && flat_min_sections.is_none_or(|min| min == usize::MAX)
         && features.contains(wgpu::Features::MULTI_DRAW_INDIRECT_COUNT)
         && downlevel.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)
