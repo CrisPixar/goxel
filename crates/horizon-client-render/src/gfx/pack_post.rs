@@ -514,6 +514,8 @@ struct Mips {
 struct FinalTarget {
     size: [u32; 2],
     view: wgpu::TextureView,
+    /// The upscale's bindings of `view`, made once with it rather than every frame.
+    upscale_group: wgpu::BindGroup,
 }
 
 struct Targets {
@@ -5464,9 +5466,25 @@ impl PackPost {
                         | wgpu::TextureUsages::TEXTURE_BINDING,
                     view_formats: &[],
                 });
+                let view = texture.create_view(&Default::default());
+                let upscale_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+                    label: Some("Shader pack final"),
+                    layout: &self.upscale.1,
+                    entries: &[
+                        wgpu::BindGroupEntry {
+                            binding: 0,
+                            resource: wgpu::BindingResource::TextureView(&view),
+                        },
+                        wgpu::BindGroupEntry {
+                            binding: 2,
+                            resource: wgpu::BindingResource::Sampler(&self.linear),
+                        },
+                    ],
+                });
                 self.final_target = Some(FinalTarget {
                     size,
-                    view: texture.create_view(&Default::default()),
+                    view,
+                    upscale_group,
                 });
             }
             self.final_target.as_ref().map(|t| t.view.clone())
@@ -5888,22 +5906,8 @@ impl PackPost {
             rp.set_pipeline(&self.copy.0);
             rp.set_bind_group(0, &group, &[]);
             rp.draw(0..3, 0..1);
-        } else if let Some(picture) = &final_view {
+        } else if let Some(target) = &self.final_target {
             // The picture at the world's size onto the window: one upscale, smoothly.
-            let group = device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: Some("Shader pack final"),
-                layout: &self.upscale.1,
-                entries: &[
-                    wgpu::BindGroupEntry {
-                        binding: 0,
-                        resource: wgpu::BindingResource::TextureView(picture),
-                    },
-                    wgpu::BindGroupEntry {
-                        binding: 2,
-                        resource: wgpu::BindingResource::Sampler(&self.linear),
-                    },
-                ],
-            });
             let mut rp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("Shader pack final"),
                 color_attachments: &[attach(screen, overwrite)],
@@ -5911,7 +5915,7 @@ impl PackPost {
                 ..Default::default()
             });
             rp.set_pipeline(&self.upscale.0);
-            rp.set_bind_group(0, &group, &[]);
+            rp.set_bind_group(0, &target.upscale_group, &[]);
             rp.draw(0..3, 0..1);
         }
     }
