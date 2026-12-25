@@ -13,7 +13,9 @@ const bool colortex2Clear = true;
 
 #ifdef VERTEX_SHADER
 
-noperspective out vec2 texcoord;
+// The fullscreen quad has constant clip-space w, so smooth UVs are screen-linear.
+// `noperspective` is GLSL 1.30+/ES 3.x only: on OpenGL ES the program would not compile.
+out vec2 texcoord;
 
 void main() {
     texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
@@ -24,7 +26,7 @@ void main() {
 
 #ifdef FRAGMENT_SHADER
 
-noperspective in vec2 texcoord;
+in vec2 texcoord;
 
 uniform sampler2D colortex0;
 uniform sampler2D colortex2;
