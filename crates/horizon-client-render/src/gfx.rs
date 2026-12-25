@@ -352,6 +352,13 @@ fn splits_solid(info: &wgpu::AdapterInfo) -> bool {
     info.backend == wgpu::Backend::Metal || adreno::adreno_vulkan(info)
 }
 
+/// Whether the plain-layout two-pass solid pipelines are built: where solid terrain splits and
+/// flat draws don't replace them with their pulled ones (`flat_wanted`, whose `Flat` takes every
+/// solid pipeline).
+fn plain_solid_split(split_terrain: bool, flat_wanted: bool) -> bool {
+    split_terrain && !flat_wanted
+}
+
 /// The vertices flat draws bind for a call's page key: a page of the section arena, or of
 /// the translucent arena up to its last range in use (`flat::TRANSLUCENT_KEYS`).
 fn flat_vertices<'a>(
@@ -3465,7 +3472,9 @@ impl Renderer {
         // world pass without a shader pack: no cutout first, through a shader that never
         // discards, then the rest.
         let split_terrain = splits_solid(&adapter.get_info());
-        let solid_split = split_terrain.then(|| {
+        // Flat draws replace every plain solid pipeline (`flat` is Some wherever `flat_wanted`
+        // is, and the match below takes the pulled ones), so these are built only without them.
+        let solid_split = plain_solid_split(split_terrain, flat_wanted).then(|| {
             (
                 solid_in(
                     &layout,
@@ -13531,6 +13540,14 @@ mod tests {
         assert!(batchable(&metal, true));
         assert!(!batchable(&vulkan, false));
         assert!(!batchable(&gl, true));
+    }
+
+    #[test]
+    fn plain_solid_split_is_built_only_where_flat_draws_do_not_replace_it() {
+        assert!(super::plain_solid_split(true, false));
+        assert!(!super::plain_solid_split(true, true));
+        assert!(!super::plain_solid_split(false, false));
+        assert!(!super::plain_solid_split(false, true));
     }
 
     /// GPU culling is offered where the device draws counts the GPU wrote and runs compute
