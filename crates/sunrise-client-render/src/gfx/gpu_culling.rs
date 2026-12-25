@@ -738,7 +738,11 @@ pub(super) fn keeps(params: &Params, words: &[u32], record: &Record) -> bool {
 /// when flat draws are off), where Translucent Batching is
 /// (`translucent_batchable`), and where vanilla frames never draw flat (flat
 /// draws off, or for a shader pack's terrain alone): flat draws copy the CPU's
-/// lists.
+/// lists. Nor where solid terrain is drawn in two passes (`splits_solid`): those
+/// passes read draw lists split by part, and its own draws are of whole sections.
+/// `SUNRISE_FLAT_DRAWS=0` leaves `flat` unbuilt, so the flat test alone
+/// (`flat_min_sections`) does not hold it away from a Metal, or from PowerVR's
+/// OpenGL ES, where the split is on with no flat draws to ask for.
 pub(super) fn supported(
     info: &wgpu::AdapterInfo,
     features: wgpu::Features,
@@ -749,6 +753,7 @@ pub(super) fn supported(
 ) -> bool {
     super::translucent_batchable(info, multi_draw)
         && flat_min_sections.is_none_or(|min| min == usize::MAX)
+        && !super::splits_solid(info, flat_min_sections.is_some())
         && features.contains(wgpu::Features::MULTI_DRAW_INDIRECT_COUNT)
         && downlevel.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)
         // The pass binds 8, the last cave culling's graph.

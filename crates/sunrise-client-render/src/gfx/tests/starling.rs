@@ -109,6 +109,46 @@ pub(super) fn powervr_takes_two_solid_passes_only_with_flat_draws() {
     }
 }
 
+/// Two solid passes take the CPU's lists apart by part, so GPU culling's own draws of whole
+/// sections cannot share them: `SUNRISE_FLAT_DRAWS=0` leaves `flat` unbuilt on a Metal, and the
+/// flat test alone (`flat_min_sections`, None there) used to offer it anyway, against
+/// `draw_frame`'s `!(split_solid && gpu_frame)`.
+#[test]
+pub(super) fn two_solid_passes_keep_gpu_culling_away() {
+    use super::super::gpu_culling::supported;
+    // A device with everything else GPU culling asks of it, so each case says which check holds
+    // it away.
+    let offered = |info: &wgpu::AdapterInfo, multi_draw: bool, flat_min_sections| {
+        supported(
+            info,
+            wgpu::Features::MULTI_DRAW_INDIRECT_COUNT,
+            wgpu::DownlevelFlags::COMPUTE_SHADERS,
+            &wgpu::Limits {
+                max_storage_buffers_per_shader_stage: 8,
+                ..Default::default()
+            },
+            multi_draw,
+            flat_min_sections,
+        )
+    };
+    let metal = info("Apple M4 Pro", 0, wgpu::Backend::Metal);
+    // Flat draws off: no flat target at all, which is where the hole was.
+    assert!(!offered(&metal, true, None));
+    // And with them on (`min_sections` 0, Metal's): the flat test held it away before.
+    assert!(!offered(&metal, true, Some(0)));
+    assert!(!offered(&metal, false, None), "no multi-draw");
+    // One solid pass: the offer is the rest of the device's, unchanged.
+    let nvidia = info("NVIDIA GeForce RTX 4070", 0x10de, wgpu::Backend::Vulkan);
+    assert!(offered(&nvidia, true, None));
+    assert!(offered(&nvidia, true, Some(usize::MAX)));
+    // Vanilla frames that draw flat copy the CPU's lists: the flat test still holds there.
+    assert!(!offered(&nvidia, true, Some(512)));
+    assert!(!offered(&nvidia, false, None));
+    // PowerVR's OpenGL ES draws flat at any count, so its frames are not GPU culling's.
+    let powervr = info("PowerVR Rogue GE8320", 0x1010, wgpu::Backend::Gl);
+    assert!(!offered(&powervr, true, Some(0)));
+}
+
 #[test]
 pub(super) fn a_clamped_shadow_view_keeps_what_lies_toward_the_light() {
     use glam::{Mat4, Vec3};
