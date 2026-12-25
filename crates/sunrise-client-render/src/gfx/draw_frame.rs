@@ -870,7 +870,7 @@ impl Renderer {
         let (mut opaque_draws, mut phase2_opaque) = (0, 0);
         debug_assert!(
             !(split_solid && gpu_frame),
-            "GPU culling is never offered on Metal"
+            "GPU culling is never offered where solid terrain splits (`splits_solid`)"
         );
         // In a GPU frame the GPU draws the solid quads of the whole sections within the
         // render distance that have records (`SectionGpu::gpu_draws_solid`), and the walk

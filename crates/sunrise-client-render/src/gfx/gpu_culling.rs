@@ -736,9 +736,12 @@ pub(super) fn keeps(params: &Params, words: &[u32], record: &Record) -> bool {
 /// by each draw's first instance (`multi_draw`; Intel Gen11/Gen12's Vulkan
 /// driver gets that wrong, `flat::is_broken_intel_vulkan`, tested here too for
 /// when flat draws are off), where Translucent Batching is
-/// (`translucent_batchable`), and where vanilla frames never draw flat (flat
+/// (`translucent_batchable`), where vanilla frames never draw flat (flat
 /// draws off, or for a shader pack's terrain alone): flat draws copy the CPU's
-/// lists.
+/// lists, and never where solid terrain splits in two (`splits_solid`): a GPU
+/// frame draws whole sections unsplit, which the split draw lists cannot
+/// express. The flat check alone missed that with flat draws off
+/// (`SUNRISE_FLAT_DRAWS=0` on Metal), so it is stated here.
 pub(super) fn supported(
     info: &wgpu::AdapterInfo,
     features: wgpu::Features,
@@ -748,6 +751,7 @@ pub(super) fn supported(
     flat_min_sections: Option<usize>,
 ) -> bool {
     super::translucent_batchable(info, multi_draw)
+        && !super::splits_solid(info)
         && flat_min_sections.is_none_or(|min| min == usize::MAX)
         && features.contains(wgpu::Features::MULTI_DRAW_INDIRECT_COUNT)
         && downlevel.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)

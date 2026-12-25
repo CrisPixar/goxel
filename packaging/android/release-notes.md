@@ -22,7 +22,8 @@
 
 ### Graphics
 
-- **PowerVR on OpenGL ES:** block textures are animated another way, for the phones where the terrain turned black a second after loading.
+- **PowerVR on OpenGL ES:** block textures are animated another way, for the phones where the terrain turned black a second after loading. Terrain also draws in two passes and, in big views, as flat draws, the tiled-GPU paths Adreno's Vulkan takes.
+- **GPU Culling** is no longer offered where solid terrain draws in two passes, where it could not draw correctly.
 - **Adreno 600s up to the 730:** shader packs compile one program at a time, against a crash in the driver when a pack loads. The first load of a pack may take longer there.
 - **A shader pack too heavy for the phone** is turned off when the graphics driver stops, instead of closing the game.
 - **Vulkan picked in the launcher** is Vulkan, instead of going to OpenGL ES without a word.

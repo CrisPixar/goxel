@@ -153,7 +153,8 @@ fn translucent_batching_is_offered_with_indirect_multi_draws_except_on_opengl() 
 /// on Intel Gen11/Gen12's Vulkan driver, whose draws read instance-rate origins from the
 /// wrong first instance, even with flat draws off there, nor on DX12 with flat page
 /// groups, whose count draws leave the base vertex out of the pulled pipelines'
-/// `vertex_index`.
+/// `vertex_index`, nor where solid terrain splits in two (`splits_solid`), even with
+/// flat draws off there too.
 #[test]
 fn gpu_culling_is_offered_where_counts_are_drawn_and_vanilla_never_draws_flat() {
     let vulkan = adapter(wgpu::DeviceType::DiscreteGpu);
@@ -196,6 +197,13 @@ fn gpu_culling_is_offered_where_counts_are_drawn_and_vanilla_never_draws_flat() 
     assert!(!offered(&intel, counts, compute, 8, true, None));
     assert!(offered(&dx12, counts, compute, 8, true, None));
     assert!(!offered(&dx12, counts, compute, 8, true, Some(usize::MAX)));
+    // Split-solid GPUs (Metal here; PowerVR on OpenGL ES likewise) are never offered it, even
+    // with flat draws off there (`SUNRISE_FLAT_DRAWS=0` took the flat check away): a GPU frame
+    // draws whole sections unsplit, which the split draw lists cannot express.
+    let mut metal = adapter(wgpu::DeviceType::IntegratedGpu);
+    metal.backend = wgpu::Backend::Metal;
+    assert!(!offered(&metal, counts, compute, 8, true, None));
+    assert!(!offered(&metal, counts, compute, 8, true, Some(usize::MAX)));
     // The settings offer it there, but not on a software adapter (WARP, lavapipe),
     // whose pass would run on the CPU, and they say why not on DX12 with flat page groups.
     use crate::graphics::GpuCullingOffer as O;
