@@ -41,10 +41,18 @@ pub(super) fn indirect_draws_wanted() -> bool {
 
 /// Two solid passes only where a discard costs the GPU its hidden surface removal: Apple's tiled
 /// GPUs, behind Metal, and Adreno (Vasysik's Android fork measured 25-27% less GPU time on an
-/// Adreno 710). A Mali-G57 gained no GPU time from it, and PowerVR hasn't been measured. Elsewhere
-/// the second pass would double the solid draw calls and vertex work for nothing.
-pub(super) fn splits_solid(info: &wgpu::AdapterInfo) -> bool {
-    info.backend == wgpu::Backend::Metal || adreno::adreno_vulkan(info)
+/// Adreno 710). A Mali-G57 gained no GPU time from it. Elsewhere the second pass would double the
+/// solid draw calls and vertex work for nothing.
+///
+/// PowerVR on OpenGL ES (`flat::is_powervr_gl`) is tiled and loses HSR to `fs_solid`'s discard the
+/// same way, but it takes the two passes only where the frame draws flat (`flat_draws`): a
+/// per-section frame there is a call of its own per section (no indirect draws on Android), which
+/// is what made the second pass worthless on the Mali-G57, while a flat frame's pass is a run or
+/// two a page. Not measured on a PowerVR: the Adreno TBDR path stands in for it.
+pub(super) fn splits_solid(info: &wgpu::AdapterInfo, flat_draws: bool) -> bool {
+    info.backend == wgpu::Backend::Metal
+        || adreno::adreno_vulkan(info)
+        || (flat_draws && flat::is_powervr_gl(info))
 }
 
 /// "; memory: process 412 MiB, ..." for a log line (`system_stats::memory_note`), or nothing.

@@ -508,38 +508,12 @@ impl Renderer {
             )
         };
         let tri = wgpu::PrimitiveTopology::TriangleList;
-        let solid = solid_in(
-            &layout,
-            "Terrain solid",
-            "vs_terrain",
-            "fs_solid",
-            &terrain_buffers,
-            wgpu::Face::Back,
-        );
-        // `solid` in two passes (terrain.wgsl's `opaque_quad`, `mesher::Part`), for the
-        // world pass without a shader pack: no cutout first, through a shader that never
-        // discards, then the rest.
-        let split_terrain = splits_solid(&adapter.get_info());
-        let solid_split = split_terrain.then(|| {
-            (
-                solid_in(
-                    &layout,
-                    "Terrain solid opaque",
-                    "vs_terrain_opaque",
-                    "fs_opaque",
-                    &terrain_buffers,
-                    wgpu::Face::Back,
-                ),
-                solid_in(
-                    &layout,
-                    "Terrain solid cutout",
-                    "vs_terrain_cutout",
-                    "fs_solid",
-                    &terrain_buffers,
-                    wgpu::Face::Back,
-                ),
-            )
-        });
+        // The solid terrain pipelines of a device that draws each section with a call of its own
+        // are made in the `flat` match below, where `flat` is None: where frames draw flat every
+        // solid pipeline reads the arena's pages instead (`flat_page_group`), so making these here
+        // as well would compile a set the renderer never binds — on a PowerVR's OpenGL ES driver
+        // that is seconds of a start spent for nothing.
+        //
         // The water mirror's camera sees the world from the other side of the plane, and a
         // mirrored world view's picture is flipped (`world_views::Flipped`): each turns the
         // winding round, so their terrain culls the front.
@@ -556,15 +530,6 @@ impl Renderer {
                 blend,
             )
         };
-        let solid_mirror = front("Terrain solid (mirrored)", "fs_solid_mirror", None);
-        let flipped = solid_in(
-            &layout,
-            "Terrain solid (flipped)",
-            "vs_terrain",
-            "fs_solid",
-            &terrain_buffers,
-            wgpu::Face::Front,
-        );
         let alpha = Some(alpha_blend);
         let translucent_flipped = front("Terrain translucent (flipped)", "fs_translucent", alpha);
         let translucent = pipeline(
@@ -2123,9 +2088,11 @@ impl Renderer {
             .flags
             .contains(wgpu::DownlevelFlags::INDIRECT_EXECUTION);
         let flat_wanted = flat::wanted(&adapter, &device);
-        // Metal and phones draw solid terrain in two passes (`splits_solid`): meshes put all
-        // their opaque quads first, so each pass draws its part in a run or two.
-        crate::mesher::group_parts(splits_solid(&adapter.get_info()));
+        // Metal, Adreno and PowerVR's OpenGL ES with flat draws draw solid terrain in two passes
+        // (`splits_solid`): meshes put all their opaque quads first, so each pass draws its part
+        // in a run or two. Meshing groups them for the whole run, so the answer here is the one
+        // the pipelines get: flat draws exist (`flat_wanted`) or they never do.
+        crate::mesher::group_parts(splits_solid(&adapter.get_info(), flat_wanted));
         // Readable as storage where flat draws run, or while a `shaders/` pack's terrain programs
         // read them per section (`arena_storage`): it starts as for the picked pack, taken to
         // read them, so the pack loading keeps it (`follow_arena_layout`).
@@ -2159,6 +2126,11 @@ impl Renderer {
                 || flat::is_adreno_dx12(&info)
                 || info.backend == wgpu::Backend::Metal
                 || flat::is_powervr_vulkan(&info)
+                // PowerVR's OpenGL ES draws flat at any count too (`is_powervr_gl`): its Android
+                // frames have no indirect multi-draw, so a per-section frame is a call of its own
+                // per section, and the second solid pass (`splits_solid`) is paired with flat
+                // draws there.
+                || flat::is_powervr_gl(&info)
                 || std::env::var("SUNRISE_FLAT_DRAWS").as_deref() == Ok("1")
             {
                 0
@@ -2201,6 +2173,10 @@ impl Renderer {
                     solid_in(&pulled_layout, label, vertex, fragment, &origins, cull)
                 };
                 let (back, front) = (wgpu::Face::Back, wgpu::Face::Front);
+                // These frames draw flat, so PowerVR's OpenGL ES takes the two solid passes here
+                // (`splits_solid`): a flat frame's pass is a run or two a page, where a
+                // per-section one would be a call per section.
+                let split_terrain = splits_solid(&adapter.get_info(), true);
                 (
                     solid("Terrain solid", "vs_section", "fs_solid", back),
                     split_terrain.then(|| {
@@ -2234,7 +2210,56 @@ impl Renderer {
                     solid("Terrain solid (flipped)", "vs_section", "fs_solid", front),
                 )
             }
-            None => (solid, solid_split, solid_mirror, flipped),
+            // No flat draws: each section is a call of its own, reading `vs_terrain`'s own vertex
+            // buffers. The pipelines live here rather than above the match, so a device that
+            // draws flat never compiles them for nothing.
+            None => {
+                // `solid` in two passes (terrain.wgsl's `opaque_quad`, `mesher::Part`), for the
+                // world pass without a shader pack: no cutout first, through a shader that never
+                // discards, then the rest.
+                let solid = solid_in(
+                    &layout,
+                    "Terrain solid",
+                    "vs_terrain",
+                    "fs_solid",
+                    &terrain_buffers,
+                    wgpu::Face::Back,
+                );
+                // Nothing draws flat here, so PowerVR's OpenGL ES keeps its single pass
+                // (`splits_solid`: the second costs a call per section, which is what it buys
+                // nothing on).
+                let split_terrain = splits_solid(&adapter.get_info(), false);
+                let split = split_terrain.then(|| {
+                    (
+                        solid_in(
+                            &layout,
+                            "Terrain solid opaque",
+                            "vs_terrain_opaque",
+                            "fs_opaque",
+                            &terrain_buffers,
+                            wgpu::Face::Back,
+                        ),
+                        solid_in(
+                            &layout,
+                            "Terrain solid cutout",
+                            "vs_terrain_cutout",
+                            "fs_solid",
+                            &terrain_buffers,
+                            wgpu::Face::Back,
+                        ),
+                    )
+                });
+                let mirror = front("Terrain solid (mirrored)", "fs_solid_mirror", None);
+                let flipped = solid_in(
+                    &layout,
+                    "Terrain solid (flipped)",
+                    "vs_terrain",
+                    "fs_solid",
+                    &terrain_buffers,
+                    wgpu::Face::Front,
+                );
+                (solid, split, mirror, flipped)
+            }
         };
         // The solid quads in the compact layout where every pass reads it; the first world
         // frames settle it for the picked pack (`follow_packed_layout`).
@@ -2334,7 +2359,7 @@ impl Renderer {
         let solid_settled_single = (cfg!(target_os = "android")
             && info.backend == wgpu::Backend::Vulkan
             && info.vendor == 0x13b5
-            && !splits_solid(&info))
+            && !splits_solid(&info, flat.is_some()))
         .then(|| {
             let constants = [
                 plain_constants[0],

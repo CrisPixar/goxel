@@ -27,6 +27,88 @@ fn powervr_opengl_animates_its_sprites_on_the_cpu() {
     assert!(!compute_blackens_sprites(Backend::Gl, "Adreno (TM) 610"));
 }
 
+/// The adapter a graphics card reports, with the fields these gates read its own.
+fn info(name: &str, vendor: u32, backend: wgpu::Backend) -> wgpu::AdapterInfo {
+    wgpu::AdapterInfo {
+        name: name.into(),
+        vendor,
+        device: 0,
+        device_type: wgpu::DeviceType::IntegratedGpu,
+        device_pci_bus_id: String::new(),
+        driver: String::new(),
+        driver_info: String::new(),
+        backend,
+        subgroup_min_size: 0,
+        subgroup_max_size: 0,
+        transient_saves_memory: None,
+        limit_bucket: None,
+    }
+}
+
+/// PowerVR's OpenGL ES (what `rogue_vulkan_crashes` leaves on GL with Auto) draws vanilla terrain
+/// flat: its Android frames have no indirect multi-draw, so a per-section frame is a draw call per
+/// section. Its Vulkan and the B-Series stay what they were.
+#[test]
+pub(super) fn powervr_draws_flat_on_its_opengl_es() {
+    use super::super::flat::{for_vanilla, is_powervr_gl, is_powervr_vulkan};
+    let mut powervr = info("PowerVR Rogue GE8320", 0x1010, wgpu::Backend::Gl);
+    assert!(is_powervr_gl(&powervr));
+    assert!(for_vanilla(&powervr));
+    // The B-Series, and a Rogue whose name wgpu could not read: the vendor id still says.
+    powervr.name = "PowerVR B-Series BXM-8-256".into();
+    assert!(is_powervr_gl(&powervr));
+    powervr.name = "Imagination Technologies".into();
+    assert!(is_powervr_gl(&powervr));
+    // PowerVR's Vulkan is `is_powervr_vulkan`'s, not this one's.
+    powervr.name = "PowerVR Rogue GE8320".into();
+    powervr.backend = wgpu::Backend::Vulkan;
+    assert!(!is_powervr_gl(&powervr));
+    assert!(is_powervr_vulkan(&powervr));
+    // Another tiled GPU on GL keeps its per-section draws: a Mali was measured even, and an
+    // Adreno is `adreno_vulkan`'s behind Vulkan.
+    powervr.backend = wgpu::Backend::Gl;
+    powervr.name = "Mali-G57 MC2".into();
+    powervr.vendor = 0x13b5;
+    assert!(!is_powervr_gl(&powervr));
+    assert!(!for_vanilla(&powervr));
+    powervr.name = "Adreno (TM) 610".into();
+    powervr.vendor = 0x5143;
+    assert!(!is_powervr_gl(&powervr));
+    assert!(!for_vanilla(&powervr));
+}
+
+/// The two solid passes on PowerVR's OpenGL ES follow flat draws (`splits_solid`): a per-section
+/// frame there is a call a section, which is what made the second pass worth nothing on the
+/// Mali-G57, while a flat frame's pass is a run or two a page.
+#[test]
+pub(super) fn powervr_takes_two_solid_passes_only_with_flat_draws() {
+    use super::super::splits_solid;
+    let powervr = info("PowerVR Rogue GE8320", 0x1010, wgpu::Backend::Gl);
+    assert!(splits_solid(&powervr, true), "flat frames take both passes");
+    assert!(
+        !splits_solid(&powervr, false),
+        "per-section frames keep their single pass"
+    );
+    // Unchanged elsewhere: Metal takes both passes either way, and a GPU whose discard costs it no
+    // hidden surface removal takes none.
+    let metal = info("Apple M4 Pro", 0, wgpu::Backend::Metal);
+    assert!(splits_solid(&metal, true) && splits_solid(&metal, false));
+    // Adreno's Vulkan is `adreno_vulkan`'s, which holds behind Android's Vulkan alone
+    // (`cfg!(target_os = "android")`): on the test machine it answers no either way.
+    let adreno = info("Adreno (TM) 710", 0x5143, wgpu::Backend::Vulkan);
+    let android = cfg!(target_os = "android");
+    assert_eq!(splits_solid(&adreno, true), android);
+    assert_eq!(splits_solid(&adreno, false), android);
+    for (name, vendor, backend) in [
+        ("NVIDIA GeForce RTX 4070", 0x10de, wgpu::Backend::Vulkan),
+        ("PowerVR B-Series BXM-8-256", 0x1010, wgpu::Backend::Vulkan),
+        ("Mali-G57 MC2", 0x13b5, wgpu::Backend::Gl),
+    ] {
+        let gpu = info(name, vendor, backend);
+        assert!(!splits_solid(&gpu, true) && !splits_solid(&gpu, false), "{name}");
+    }
+}
+
 #[test]
 pub(super) fn a_clamped_shadow_view_keeps_what_lies_toward_the_light() {
     use glam::{Mat4, Vec3};

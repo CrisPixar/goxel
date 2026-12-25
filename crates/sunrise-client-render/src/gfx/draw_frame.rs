@@ -859,7 +859,10 @@ impl Renderer {
         // cutout ones (`Part`), each solid pass drawing its own: `[..opaque_draws]`,
         // then the rest; phase 2 likewise. A fading list's quads all draw in the
         // cutout pass.
-        let split_solid = splits_solid(&self.info);
+        // The answer follows the pipelines `Renderer::new` made: with flat draws the solid ones
+        // are the page-reading pair, and PowerVR's OpenGL ES takes its two passes there alone
+        // (`splits_solid`).
+        let split_solid = splits_solid(&self.info, self.flat.is_some());
         let parts = |fading: bool| -> &'static [(u8, Quads)] {
             match (split_solid, fading) {
                 (false, _) => &[(0, Quads::All)],
@@ -2815,9 +2818,10 @@ impl Renderer {
             |(m, _)| &m.solid,
         );
         // Two solid passes only where a discard costs the GPU its hidden surface
-        // removal: Apple's tiled GPUs, behind Metal, and Adreno's Vulkan (`splits_solid`).
-        // Elsewhere the second pass would double the solid draw calls and vertex work.
-        let split_solid = splits_solid(&self.info);
+        // removal: Apple's tiled GPUs, behind Metal, Adreno's Vulkan and PowerVR's
+        // OpenGL ES in its flat frames (`splits_solid`). Elsewhere the second pass
+        // would double the solid draw calls and vertex work.
+        let split_solid = splits_solid(&self.info, self.flat.is_some());
         // What this frame's instances allow its two solid passes (`solid_paths`).
         let sdr_paths = (self.cutout_sdr_on && !hdr)
             .then_some(self.solid_paths_sdr.as_ref())
