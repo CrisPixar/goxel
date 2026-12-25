@@ -552,6 +552,9 @@ pub struct Mips {
 pub struct FinalTarget {
     pub size: [u32; 2],
     pub view: wgpu::TextureView,
+    /// Its view bound for `upscale`, which reads the same `view` every frame the picture is that
+    /// size: made with it, so a frame makes no bind group of its own.
+    pub upscale: wgpu::BindGroup,
 }
 
 pub struct Targets {
