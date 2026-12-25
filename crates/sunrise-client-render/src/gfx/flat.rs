@@ -199,14 +199,15 @@ pub fn wanted(adapter: &wgpu::Adapter, device: &wgpu::Device) -> bool {
 
 /// Whether frames without a shader pack's terrain draw flat: where the backend
 /// emulates multi-draw (Metal, past `MIN_SECTIONS`), on Intel Gen11/Gen12's Vulkan
-/// driver, on Qualcomm's Adreno under DirectX 12 or on Adreno's Vulkan, on PowerVR's Vulkan, or
-/// with `SUNRISE_FLAT_DRAWS=1`. Elsewhere per-section draws stay.
+/// driver, on Qualcomm's Adreno under DirectX 12 or on Adreno's Vulkan, on PowerVR's Vulkan
+/// or on PowerVR's OpenGL ES, or with `SUNRISE_FLAT_DRAWS=1`. Elsewhere per-section draws stay.
 pub(crate) fn for_vanilla(info: &wgpu::AdapterInfo) -> bool {
     std::env::var("SUNRISE_FLAT_DRAWS").as_deref() == Ok("1")
         || info.backend == wgpu::Backend::Metal
         || is_broken_intel_vulkan(info)
         || is_adreno_dx12(info)
         || is_powervr_vulkan(info)
+        || is_powervr_gl(info)
         || super::adreno::adreno_vulkan(info)
 }
 

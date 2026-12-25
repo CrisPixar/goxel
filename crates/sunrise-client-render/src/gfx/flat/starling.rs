@@ -12,15 +12,27 @@ pub fn is_powervr_vulkan(info: &wgpu::AdapterInfo) -> bool {
         && (info.vendor == 0x1010 || info.name.contains("PowerVR"))
 }
 
-/// The same on Adreno's Vulkan, for frames without a shader pack. Vasysik's Android fork measured
-/// an Adreno 710 at 2560x1600 and 16 chunks: 46.05 ms of GPU time (20.09 FPS) with per-section
-/// indirect draws, 22.30 ms (38.37 FPS) drawn flat.
-pub(super) const ADRENO_MIN_SECTIONS: usize = 512;
+/// PowerVR behind OpenGL ES: where Auto sends every Rogue whose Vulkan driver crashes or draws
+/// terrain in pieces (`device::rogue_vulkan_crashes`), so the GL paths below are the ones those
+/// phones actually run. The name is all wgpu's GL backend reports of these adapters (no PCI
+/// vendor to match, as `device::compute_blackens_sprites` already relies on).
+pub fn is_powervr_gl(info: &wgpu::AdapterInfo) -> bool {
+    info.backend == wgpu::Backend::Gl && info.name.contains("PowerVR")
+}
+
+/// The same on Adreno's Vulkan and on PowerVR's OpenGL ES, for frames without a shader pack.
+/// Vasysik's Android fork measured an Adreno 710 at 2560x1600 and 16 chunks: 46.05 ms of GPU
+/// time (20.09 FPS) with per-section indirect draws, 22.30 ms (38.37 FPS) drawn flat. PowerVR
+/// bins every draw's geometry into its tiles on the CPU side of the driver, so thousands of
+/// per-section calls cost it the same way; below this many sections the frame's index list
+/// costs more to build than the calls it saves, which is also where a split solid pass would
+/// just double the per-section calls (the Mali trade that measured no gain).
+pub(super) const PHONE_MIN_SECTIONS: usize = 512;
 
 /// Where `for_vanilla` holds: sections in view from which a frame is drawn flat.
 pub fn vanilla_min_sections(info: &wgpu::AdapterInfo) -> usize {
-    if super::super::adreno::adreno_vulkan(info) {
-        ADRENO_MIN_SECTIONS
+    if super::super::adreno::adreno_vulkan(info) || is_powervr_gl(info) {
+        PHONE_MIN_SECTIONS
     } else {
         MIN_SECTIONS
     }

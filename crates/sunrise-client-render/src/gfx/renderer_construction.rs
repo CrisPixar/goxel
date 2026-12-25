@@ -520,7 +520,11 @@ impl Renderer {
         // world pass without a shader pack: no cutout first, through a shader that never
         // discards, then the rest.
         let split_terrain = splits_solid(&adapter.get_info());
-        let solid_split = split_terrain.then(|| {
+        // Where flat draws run, the pulled layout's split pair below replaces this one, so
+        // building both only makes a slow driver compile the pair twice (PowerVR's OpenGL ES
+        // takes seconds a pipeline): build this one only where flat draws do not run.
+        let plain_split = split_terrain && !flat::wanted(&adapter, &device);
+        let solid_split = plain_split.then(|| {
             (
                 solid_in(
                     &layout,

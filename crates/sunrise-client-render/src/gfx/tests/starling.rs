@@ -70,3 +70,47 @@ pub(super) fn auto_leaves_vulkan_on_powervr_rogue_only() {
     assert!(!rogue_vulkan_crashes("Mali-G57 MC2"));
     assert!(!rogue_vulkan_crashes("Adreno (TM) 610"));
 }
+
+/// PowerVR on OpenGL ES takes the tiled-GPU terrain paths: two solid passes (its hardware
+/// hidden-surface removal needs a shader without a discard), flat frames past the phone bar
+/// of sections, and the late sky on Android. PowerVR on Vulkan keeps its own arrangement
+/// (flat at any count, unsplit), and other phones' GL takes neither.
+#[test]
+pub(super) fn powervr_opengl_takes_the_tiled_terrain_paths() {
+    use wgpu::Backend;
+    let info = |name: &str, backend: Backend| wgpu::AdapterInfo {
+        name: name.into(),
+        vendor: 0,
+        device: 0,
+        device_type: wgpu::DeviceType::IntegratedGpu,
+        device_pci_bus_id: String::new(),
+        driver: String::new(),
+        driver_info: String::new(),
+        backend,
+        subgroup_min_size: 0,
+        subgroup_max_size: 0,
+        transient_saves_memory: None,
+        limit_bucket: None,
+    };
+
+    let gl = info("PowerVR Rogue GE8320", Backend::Gl);
+    assert!(super::super::flat::is_powervr_gl(&gl));
+    assert!(super::super::splits_solid(&gl));
+    assert!(super::super::flat::for_vanilla(&gl));
+    assert_eq!(super::super::flat::vanilla_min_sections(&gl), 512);
+    #[cfg(target_os = "android")]
+    assert!(super::super::late_sky::wanted(&gl));
+    #[cfg(not(target_os = "android"))]
+    assert!(!super::super::late_sky::wanted(&gl));
+
+    let vulkan = info("PowerVR BXM-8-256", Backend::Vulkan);
+    assert!(!super::super::flat::is_powervr_gl(&vulkan));
+    assert!(super::super::flat::is_powervr_vulkan(&vulkan));
+    assert!(!super::super::splits_solid(&vulkan));
+
+    for other in ["Mali-G57 MC2", "Adreno (TM) 610"] {
+        let other = info(other, Backend::Gl);
+        assert!(!super::super::flat::is_powervr_gl(&other), "{}", other.name);
+        assert!(!super::super::splits_solid(&other), "{}", other.name);
+    }
+}
