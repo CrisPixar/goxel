@@ -3472,6 +3472,7 @@ impl Renderer {
         // world pass without a shader pack: no cutout first, through a shader that never
         // discards, then the rest.
         let split_terrain = splits_solid(&adapter.get_info());
+        let flat_wanted = flat::wanted(&adapter, &device);
         // Flat draws replace every plain solid pipeline (`flat` is Some wherever `flat_wanted`
         // is, and the match below takes the pulled ones), so these are built only without them.
         let solid_split = plain_solid_split(split_terrain, flat_wanted).then(|| {
@@ -5033,7 +5034,6 @@ impl Renderer {
             .get_downlevel_capabilities()
             .flags
             .contains(wgpu::DownlevelFlags::INDIRECT_EXECUTION);
-        let flat_wanted = flat::wanted(&adapter, &device);
         // Metal and phones draw solid terrain in two passes (`splits_solid`): meshes put all
         // their opaque quads first, so each pass draws its part in a run or two.
         crate::mesher::group_parts(splits_solid(&adapter.get_info()));
