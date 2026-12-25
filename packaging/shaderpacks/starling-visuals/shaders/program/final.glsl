@@ -6,7 +6,8 @@
 
 #ifdef VERTEX_SHADER
 
-noperspective out vec2 texcoord;
+// The fullscreen quad has constant clip-space w, so smooth UVs are screen-linear.
+out vec2 texcoord;
 
 void main() {
     texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
@@ -21,7 +22,7 @@ void main() {
 const bool colortex0MipmapEnabled = true;
 #endif
 
-noperspective in vec2 texcoord;
+in vec2 texcoord;
 
 uniform sampler2D colortex0;
 uniform mat4 gbufferProjection;
