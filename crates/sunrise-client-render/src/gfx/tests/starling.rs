@@ -149,6 +149,22 @@ pub(super) fn two_solid_passes_keep_gpu_culling_away() {
     assert!(!offered(&powervr, true, Some(0)));
 }
 
+/// PowerVR's OpenGL ES takes the late sky as Android's Vulkan GPUs do: a tiled GPU shades no
+/// fragment the solid terrain covers, and its sky is drawn after it in the same pass. Not measured
+/// on a PowerVR; the Adreno 710's numbers stand in for it.
+#[test]
+pub(super) fn powervr_opengl_takes_the_late_sky() {
+    use super::super::late_sky::wanted;
+    let powervr = info("PowerVR Rogue GE8320", 0x1010, wgpu::Backend::Gl);
+    assert!(wanted(&powervr));
+    // Its Vulkan is `wanted`'s only behind Android's Vulkan, as every other GPU's is.
+    let b_series = info("PowerVR B-Series BXM-8-256", 0x1010, wgpu::Backend::Vulkan);
+    assert_eq!(wanted(&b_series), cfg!(target_os = "android"));
+    // Another GPU on GL keeps the usual order.
+    let mali = info("Mali-G57 MC2", 0x13b5, wgpu::Backend::Gl);
+    assert!(!wanted(&mali));
+}
+
 #[test]
 pub(super) fn a_clamped_shadow_view_keeps_what_lies_toward_the_light() {
     use glam::{Mat4, Vec3};

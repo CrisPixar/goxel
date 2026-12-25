@@ -15,9 +15,13 @@ use super::adreno::TerrainModule;
 
 /// Whether frames on this GPU may draw the sky after solid terrain: any GPU behind Android's
 /// Vulkan. Adapted from Vasysik/sunrise-android (`late_sky` in its `gfx.rs`, on any Android
-/// Vulkan GPU), MIT, copyright (c) 2026 Ludovic Marie and the Horizon contributors.
+/// Vulkan GPU), MIT, copyright (c) 2026 Ludovic Marie and the Horizon contributors. Also
+/// PowerVR's OpenGL ES (`flat::is_powervr_gl`, the Rogue drivers `rogue_vulkan_crashes` leaves on
+/// GL): a tiled GPU that shades no fragment the terrain covers, as the Adreno 710 measured below
+/// did. Not measured on a PowerVR.
 pub(super) fn wanted(info: &wgpu::AdapterInfo) -> bool {
-    cfg!(target_os = "android") && info.backend == wgpu::Backend::Vulkan
+    (cfg!(target_os = "android") && info.backend == wgpu::Backend::Vulkan)
+        || super::flat::is_powervr_gl(info)
 }
 
 /// Whether frames take the late sky until asked otherwise (`Renderer::set_late_sky`, the
