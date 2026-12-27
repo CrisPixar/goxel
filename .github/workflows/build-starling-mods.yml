@@ -67,9 +67,13 @@ jobs:
               ok=1
               echo "$mod: built against pinned build" >> "$LOG"
             else
-              echo "$mod: pinned build failed, repinning to current nightly" >> "$LOG"
+              echo "$mod: pinned build failed, repinning to latest published SDK" >> "$LOG"
               tail -n 30 "/tmp/$mod-build.log" >> "$LOG"
-              if (cd "$dir" && cargo sunrise-mod pin) >> "/tmp/$mod-build.log" 2>&1 \
+              SDK_SHA=$(curl -fsSL "https://api.github.com/repos/sunrise-org/sunrise/releases?per_page=50" \
+                | grep -o '"tag_name": "sdk-[0-9a-f]*"' | head -1 | sed 's/.*sdk-//;s/"//')
+              echo "$mod: latest SDK build $SDK_SHA" >> "$LOG"
+              sed -i "s/^sunrise = .*/sunrise = \"$SDK_SHA\"/" "$dir/sunrise-mod.toml"
+              if (cd "$dir" && cargo sunrise-mod pin "$SDK_SHA") >> "/tmp/$mod-build.log" 2>&1 \
                  && (cd "$dir" && cargo sunrise-mod build) >> "/tmp/$mod-build.log" 2>&1; then
                 ok=1
                 echo "$mod: built after repin to nightly" >> "$LOG"
