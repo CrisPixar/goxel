@@ -18,4 +18,3 @@ log = "0.4"
 [dev-dependencies]
 rcgen = "0.14"
 
-[workspace]

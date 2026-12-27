@@ -59,7 +59,11 @@ jobs:
           echo "commit: $GITHUB_SHA" >> "$LOG"
           fail=0
           for mod in starling_voice starling_tunnel toughasnails; do
-            dir="starling-mods-build/$mod"
+            # Build outside the game repo tree: inside it, cargo treats the
+            # mod as part of the game workspace and refuses to build.
+            rm -rf "/tmp/$mod-src"
+            cp -r "starling-mods-build/$mod" "/tmp/$mod-src"
+            dir="/tmp/$mod-src"
             echo "===== $mod =====" | tee -a "$LOG"
             echo "pin before: $(grep -E '^sunrise' "$dir/sunrise-mod.toml" || echo none)" >> "$LOG"
             ok=0

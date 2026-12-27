@@ -13,4 +13,3 @@ ring = "0.17"
 rusty-opus = "1"
 log = "0.4"
 
-[workspace]

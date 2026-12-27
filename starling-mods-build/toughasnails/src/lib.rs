@@ -19,7 +19,6 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 
 use logic::{Environment, Survival};
-use mod_api::ItemIdLookup;
 use mod_api::{
     ClientHost, ClientPacketEvent, EntityTickPostEvent, GuiLayerPlacement, Hooks, Host, HostSide,
     LivingEntityUseItemFinishEvent, RegisterGuiLayersEvent, RegistrationContext,
@@ -100,7 +99,22 @@ impl Hooks for Mod {
             return;
         };
         let host_ref: &dyn Host = host;
-        let Some(item_id) = host_ref.item_id_of(event.stack.item()).map(str::to_owned) else { return };
+        // Resolve the item's registry id by position: item_keys() and the
+        // minecraft:item registry entries share registration order. (The
+        // newer ItemIdLookup helper is not in the published SDK build.)
+        let keys = host_ref.item_keys();
+        let Some(index) = keys.iter().position(|k| *k == event.stack.item()) else { return };
+        let mut item_id: Option<String> = None;
+        let mut seen = 0usize;
+        let _ = host_ref.visit_registry_entries("minecraft:item", &mut |id| {
+            if seen == index {
+                item_id = Some(id.to_owned());
+                return std::ops::ControlFlow::Break(());
+            }
+            seen += 1;
+            std::ops::ControlFlow::Continue(())
+        });
+        let Some(item_id) = item_id else { return };
         let Some(drink) = logic::drink_for(&item_id) else {
             return;
         };

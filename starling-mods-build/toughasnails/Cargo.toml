@@ -13,4 +13,3 @@ crate-type = ["cdylib", "rlib"]
 # (cargo test --offline with goxel Cargo.lock copied in; verified 2026-12-27, 10 tests green).
 sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
 
-[workspace]
