@@ -1,104 +1,21 @@
-run: https://github.com/CrisPixar/goxel/actions/runs/52130031578
-commit: 6cbebe1f79369cc8cfed3717685c09d0b8593d91
+run: https://github.com/CrisPixar/goxel/actions/runs/52131264848
+commit: 12fbae5a12eb6632903eefc1259f6f56e828d36f
 ===== starling_voice =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 starling_voice: pinned build failed, repinning to latest published SDK
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
 starling_voice: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
-starling_voice: FAILED even after repin
-error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-Starling Voice (Simple Voice Chat compatible client), from 814d486 to 814d486: none of the 187 items it uses changed.
-Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
-Updated Cargo.lock to the new SDK
-Run `cargo sunrise-mod check`.
-SDK 814d486 (build 814d486a73389a36d02a4e5b1e04e43edd13a439) in ./.sunrise/sdk
-Using Cargo's crates.io dependencies for starling_voice
-Downloading runtime-x86_64-unknown-linux-gnu.tar.xz (61 MB), once for every project
-Downloading api-x86_64-unknown-linux-gnu.tar.xz (26 MB), once for every project
-Downloading engine-x86_64-unknown-linux-gnu.tar.xz (141 MB), once for every project
-error: The build could not find udev or ALSA, system libraries the game links on Linux. Install their development files, then build again: `libudev-dev` and `libasound2-dev` on Debian and Ubuntu, `systemd-devel` and `alsa-lib-devel` on Fedora, `udev` and `alsa-lib` in the shell's packages on NixOS.
-
-Compiling registry mod libraries failed (exit status: 101). The end of its output, the whole of it in /home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/build.log:
-[1m[92m   Compiling[0m find-msvc-tools v0.1.14
-[1m[92m   Compiling[0m cfg-if v1.0.5
-[1m[92m   Compiling[0m untrusted v0.9.0
-[1m[92m   Compiling[0m rusty-opus v1.0.2
-[1m[92m   Compiling[0m cc v1.6.0
-[1m[92m   Compiling[0m log v0.4.34
-[1m[92m   Compiling[0m getrandom v0.2.17
-[1m[92m   Compiling[0m ring v0.17.14
-[1m[92m   Compiling[0m sunrise-registry-shared v0.0.0 (/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/stage-c9540962ddbaf9c9/native-shared/registry)
-[1m[92m   Compiling[0m mod-starling_voice v0.1.0 (/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/stage-c9540962ddbaf9c9/native-api/starling_voice)
-[1m[92m   Compiling[0m sunrise_patch v0.0.0 (/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/stage-c9540962ddbaf9c9)
-[1m[91merror[0m: could not compile `sunrise_patch` (lib) due to 1 previous error
-warning: constant `MAX_OPUS_PAYLOAD` is never used
-  --> /tmp/starling_voice-src/src/wire.rs:21:11
-   |
-21 | pub const MAX_OPUS_PAYLOAD: usize = 1275;
-   |           ^^^^^^^^^^^^^^^^
-   |
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: function `encode_server` is never used
-   --> /tmp/starling_voice-src/src/wire.rs:154:8
-    |
-154 | pub fn encode_server(
-    |        ^^^^^^^^^^^^^
-
-warning: function `decode_client` is never used
-   --> /tmp/starling_voice-src/src/wire.rs:186:8
-    |
-186 | pub fn decode_client(secret: &[u8], data: &[u8]) -> Result<([u8; 16], Packet), CodecError> {
-    |        ^^^^^^^^^^^^^
-
-error: linking with `cc` failed: exit status: 1
-  |
-  = note:  "cc" "-Wl,--version-script=/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcWAgxCa/list" "-Wl,--no-undefined-version" "-m64" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcWAgxCa/symbols.o" "<1 object files omitted>" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcWAgxCa/rmeta.o" "-Wl,--as-needed" "-Wl,-Bdynamic" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-package/deps/libsunrise_mod_host.so" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-package/deps/libmod_api.so" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-package/deps/libmod_vocab.so" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-package/deps/libsunrise_mod_runtime.so" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-package/deps/libsunrise_core.so" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-7e719de9c4abc98f.so" "-Wl,-Bstatic" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-*.rlib" "-Wl,-Bdynamic" "-ldl" "-ldl" "-lasound" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcWAgxCa/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/build/ring-977642007c1494fb/out" "-L" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-package/native" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/libsunrise_patch.so" "-shared" "-Wl,-soname=libsunrise_patch.so" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-Wl,--strip-debug" "-nodefaultlibs" "-Wl,--disable-new-dtags" "-Wl,-rpath,$ORIGIN"
-  = note: some arguments are omitted. use `--verbose` to show all linker arguments
-  = note: rust-lld: error: unable to find library -lasound
-          collect2: error: ld returned 1 exit status
-          
-
-Build log: /home/runner/.cache/sunrise-mod/work/starling_voice-3bcbf96e39f2/build.log
+starling_voice: built after repin to nightly
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+'/tmp/starling_voice-src/target/sunrise-mod/starling_voice.smod' -> 'starling-mods-build/built/starling_voice.smod'
 ===== starling_tunnel =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 starling_tunnel: pinned build failed, repinning to latest published SDK
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
 starling_tunnel: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
-starling_tunnel: FAILED even after repin
-error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-Starling Tunnel (e4mc compatible), from 814d486 to 814d486: none of the 117 items it uses changed.
-Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
-Updated Cargo.lock to the new SDK
-Run `cargo sunrise-mod check`.
-SDK 814d486 (build 814d486a73389a36d02a4e5b1e04e43edd13a439) in ./.sunrise/sdk
-Using Cargo's crates.io dependencies for starling_tunnel
-error: The build could not find udev or ALSA, system libraries the game links on Linux. Install their development files, then build again: `libudev-dev` and `libasound2-dev` on Debian and Ubuntu, `systemd-devel` and `alsa-lib-devel` on Fedora, `udev` and `alsa-lib` in the shell's packages on NixOS.
-
-Compiling registry mod libraries failed (exit status: 101). The end of its output, the whole of it in /home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/build.log:
-[1m[92m   Compiling[0m rustc-hash v2.1.3
-[1m[92m   Compiling[0m slab v0.4.12
-[1m[92m   Compiling[0m lru-slab v0.1.3
-[1m[92m   Compiling[0m tokio v1.53.3
-[1m[92m   Compiling[0m webpki-roots v1.0.10
-[1m[92m   Compiling[0m log v0.4.34
-[1m[92m   Compiling[0m rustls-webpki v0.103.16
-[1m[92m   Compiling[0m quinn-proto v0.11.19
-[1m[92m   Compiling[0m sunrise-registry-shared v0.0.0 (/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/stage-183dcdd1aa5301b5/native-shared/registry)
-[1m[92m   Compiling[0m mod-starling_tunnel v0.1.0 (/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/stage-183dcdd1aa5301b5/native-api/starling_tunnel)
-[1m[92m   Compiling[0m sunrise_patch v0.0.0 (/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/stage-183dcdd1aa5301b5)
-[1m[91merror[0m: could not compile `sunrise_patch` (lib) due to 1 previous error
-error: linking with `cc` failed: exit status: 1
-  |
-  = note:  "cc" "-Wl,--version-script=/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcDhQY3V/list" "-Wl,--no-undefined-version" "-m64" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcDhQY3V/symbols.o" "<1 object files omitted>" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcDhQY3V/rmeta.o" "-Wl,--as-needed" "-Wl,-Bdynamic" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-package/deps/libsunrise_mod_host.so" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-package/deps/libmod_api.so" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-package/deps/libmod_vocab.so" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-package/deps/libsunrise_mod_runtime.so" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-package/deps/libsunrise_core.so" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-7e719de9c4abc98f.so" "-Wl,-Bstatic" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-*.rlib" "-Wl,-Bdynamic" "-ldl" "-ldl" "-lasound" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/rustcDhQY3V/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/build/ring-977642007c1494fb/out" "-L" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-package/native" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-66b043983f059d23/target/x86_64-unknown-linux-gnu/release/deps/libsunrise_patch.so" "-shared" "-Wl,-soname=libsunrise_patch.so" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-Wl,--strip-debug" "-nodefaultlibs" "-Wl,--disable-new-dtags" "-Wl,-rpath,$ORIGIN"
-  = note: some arguments are omitted. use `--verbose` to show all linker arguments
-  = note: rust-lld: error: unable to find library -lasound
-          collect2: error: ld returned 1 exit status
-          
-
-Build log: /home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/build.log
+starling_tunnel: built after repin to nightly
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+'/tmp/starling_tunnel-src/target/sunrise-mod/starling_tunnel.smod' -> 'starling-mods-build/built/starling_tunnel.smod'
 ===== toughasnails =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 toughasnails: pinned build failed, repinning to latest published SDK
@@ -107,8 +24,10 @@ toughasnails: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
 toughasnails: built after repin to nightly
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 '/tmp/toughasnails-src/target/sunrise-mod/toughasnails.smod' -> 'starling-mods-build/built/toughasnails.smod'
-total 60
-drwxr-xr-x 2 runner runner  4096 Dec 27 15:35 .
-drwxr-xr-x 6 runner runner  4096 Dec 27 15:26 ..
--rw-r--r-- 1 runner runner 13126 Dec 27 15:35 BUILD-LOG.txt
--rw-r--r-- 1 runner runner 33839 Dec 27 15:35 toughasnails.smod
+total 104
+drwxr-xr-x 2 runner runner  4096 Dec 27 15:45 .
+drwxr-xr-x 6 runner runner  4096 Dec 27 15:36 ..
+-rw-r--r-- 1 runner runner  2432 Dec 27 15:45 BUILD-LOG.txt
+-rw-r--r-- 1 runner runner 25626 Dec 27 15:45 starling_tunnel.smod
+-rw-r--r-- 1 runner runner 26049 Dec 27 15:44 starling_voice.smod
+-rw-r--r-- 1 runner runner 33839 Dec 27 15:45 toughasnails.smod
