@@ -1,5 +1,5 @@
-run: https://github.com/CrisPixar/goxel/actions/runs/52128400694
-commit: 9401cb77d299cffd3c0a14a6aff0158a39322d04
+run: https://github.com/CrisPixar/goxel/actions/runs/52129256330
+commit: bef80f96648fab6198d56e47249f64951731e21d
 ===== starling_voice =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 starling_voice: pinned build failed, repinning to latest published SDK
@@ -9,13 +9,15 @@ starling_voice: FAILED even after repin
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
 Starling Voice (Simple Voice Chat compatible client), from 814d486 to 814d486: none of the 187 items it uses changed.
 Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
-error: Cargo.lock did not follow the new pin: /home/runner/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo failed: error: current package believes it's in a workspace when it's not:
-current:   /home/runner/work/goxel/goxel/starling-mods-build/starling_voice/Cargo.toml
-workspace: /home/runner/work/goxel/goxel/Cargo.toml
-
-this may be fixable by adding `starling-mods-build/starling_voice` to the `workspace.members` array of the manifest located at: /home/runner/work/goxel/goxel/Cargo.toml
-Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
-Run `cargo sunrise-mod pin 814d486a73389a36d02a4e5b1e04e43edd13a439` again once that is fixed.
+Updated Cargo.lock to the new SDK
+Run `cargo sunrise-mod check`.
+SDK 814d486 (build 814d486a73389a36d02a4e5b1e04e43edd13a439) in ./.sunrise/sdk
+Using Cargo's crates.io dependencies for starling_voice
+Downloading runtime-x86_64-unknown-linux-gnu.tar.xz (61 MB), once for every project
+Downloading api-x86_64-unknown-linux-gnu.tar.xz (26 MB), once for every project
+Downloading engine-x86_64-unknown-linux-gnu.tar.xz (141 MB), once for every project
+error: /home/runner/.cache/sunrise-mod/work/starling_voice-d94ef166fa59/prebuilt-build/814d486a7338-d01f24854a1020f6/stage-c97334a83952b2bb/native-api/starling_voice/Cargo.toml: [workspace] is refused
+Build log: /home/runner/.cache/sunrise-mod/work/starling_voice-d94ef166fa59/build.log
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 ===== starling_tunnel =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
@@ -26,13 +28,12 @@ starling_tunnel: FAILED even after repin
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
 Starling Tunnel (e4mc compatible), from 814d486 to 814d486: none of the 117 items it uses changed.
 Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
-error: Cargo.lock did not follow the new pin: /home/runner/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo failed: error: current package believes it's in a workspace when it's not:
-current:   /home/runner/work/goxel/goxel/starling-mods-build/starling_tunnel/Cargo.toml
-workspace: /home/runner/work/goxel/goxel/Cargo.toml
-
-this may be fixable by adding `starling-mods-build/starling_tunnel` to the `workspace.members` array of the manifest located at: /home/runner/work/goxel/goxel/Cargo.toml
-Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
-Run `cargo sunrise-mod pin 814d486a73389a36d02a4e5b1e04e43edd13a439` again once that is fixed.
+Updated Cargo.lock to the new SDK
+Run `cargo sunrise-mod check`.
+SDK 814d486 (build 814d486a73389a36d02a4e5b1e04e43edd13a439) in ./.sunrise/sdk
+Using Cargo's crates.io dependencies for starling_tunnel
+error: /home/runner/.cache/sunrise-mod/work/starling_tunnel-1115a20eb426/prebuilt-build/814d486a7338-d01f24854a1020f6/stage-fa584e3a949745df/native-api/starling_tunnel/Cargo.toml: [workspace] is refused
+Build log: /home/runner/.cache/sunrise-mod/work/starling_tunnel-1115a20eb426/build.log
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 ===== toughasnails =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
@@ -43,15 +44,32 @@ toughasnails: FAILED even after repin
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
 Tough As Nails (Starling port), from 814d486 to 814d486: none of the 105 items it uses changed.
 Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
-error: Cargo.lock did not follow the new pin: /home/runner/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo failed: error: current package believes it's in a workspace when it's not:
-current:   /home/runner/work/goxel/goxel/starling-mods-build/toughasnails/Cargo.toml
-workspace: /home/runner/work/goxel/goxel/Cargo.toml
+Updated Cargo.lock to the new SDK
+Run `cargo sunrise-mod check`.
+SDK 814d486 (build 814d486a73389a36d02a4e5b1e04e43edd13a439) in ./.sunrise/sdk
+Downloading runtime-x86_64-unknown-linux-gnu.tar.xz (61 MB), once for every project
+Downloading api-x86_64-unknown-linux-gnu.tar.xz (26 MB), once for every project
+Compiling toughasnails (1/1)
+error: Compiling toughasnails failed (exit status: 1). Its first errors and the end of its output, the whole of it in /home/runner/.cache/sunrise-mod/work/toughasnails-52259ab20082/build.log:
+error[E0432]: unresolved import `mod_api::ItemIdLookup`
+error[E0599]: no method named `item_id_of` found for reference `&dyn Host` in the current scope
+error[E0277]: the size for values of type `str` cannot be known at compilation time
+…
+    |
+103 |         let Some(item_id) = host_ref.item_id_of(event.stack.item()).map(str::to_owned) else { return };
+    |             ^^^^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `str`
+note: required by a bound in `Some`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:606:4
 
-this may be fixable by adding `starling-mods-build/toughasnails` to the `workspace.members` array of the manifest located at: /home/runner/work/goxel/goxel/Cargo.toml
-Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
-Run `cargo sunrise-mod pin 814d486a73389a36d02a4e5b1e04e43edd13a439` again once that is fixed.
+error: aborting due to 3 previous errors
+
+Some errors have detailed explanations: E0277, E0432, E0599.
+For more information about an error, try `rustc --explain E0277`.
+Build log: /home/runner/.cache/sunrise-mod/work/toughasnails-52259ab20082/build.log
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 total 16
-drwxr-xr-x 2 runner runner 4096 Dec 27 15:13 .
-drwxr-xr-x 6 runner runner 4096 Dec 27 15:13 ..
--rw-r--r-- 1 runner runner 5779 Dec 27 15:19 BUILD-LOG.txt
+drwxr-xr-x 2 runner runner 4096 Dec 27 15:20 .
+drwxr-xr-x 6 runner runner 4096 Dec 27 15:20 ..
+-rw-r--r-- 1 runner runner 6129 Dec 27 15:25 BUILD-LOG.txt
