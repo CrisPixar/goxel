@@ -1,0 +1,30 @@
+run: https://github.com/CrisPixar/goxel/actions/runs/52127492626
+commit: 02bf648914d96603afacb45a22a1dac3030d75e6
+===== starling_voice =====
+pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+starling_voice: pinned build failed, repinning to current nightly
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+starling_voice: FAILED even after repin
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+pin after: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+===== starling_tunnel =====
+pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+starling_tunnel: pinned build failed, repinning to current nightly
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+starling_tunnel: FAILED even after repin
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+pin after: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+===== toughasnails =====
+pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+toughasnails: pinned build failed, repinning to current nightly
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+toughasnails: FAILED even after repin
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+pin after: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 27 15:12 .
+drwxr-xr-x 6 runner runner 4096 Dec 27 15:12 ..
+-rw-r--r-- 1 runner runner 3714 Dec 27 15:12 BUILD-LOG.txt
