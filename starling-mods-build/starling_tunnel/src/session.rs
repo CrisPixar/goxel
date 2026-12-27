@@ -234,15 +234,21 @@ async fn run_once(shared: &Arc<Shared>, config: &Config) -> io::Result<()> {
         }
     };
 
-    let stop_watch = async {
-        while !shared.stop.load(Ordering::SeqCst) {
-            tokio::time::sleep(Duration::from_millis(250)).await;
+    // No tokio macros: the on-device compiler's vendored registry has no
+    // tokio-macros, so poll the accept task instead of select!.
+    let mut accept_task = tokio::spawn(accept_loop);
+    let result = loop {
+        if shared.stop.load(Ordering::SeqCst) {
+            accept_task.abort();
+            break Ok(());
         }
-    };
-
-    let result = tokio::select! {
-        r = accept_loop => r,
-        _ = stop_watch => Ok(()),
+        if accept_task.is_finished() {
+            break match (&mut accept_task).await {
+                Ok(r) => r,
+                Err(e) => Err(io::Error::new(io::ErrorKind::Other, e.to_string())),
+            };
+        }
+        tokio::time::sleep(Duration::from_millis(250)).await;
     };
     control.abort();
     endpoint.close(0u32.into(), b"starling tunnel stop");
@@ -265,8 +271,11 @@ async fn bridge(
         let _ = send.finish();
         Ok::<(), io::Error>(())
     };
-    tokio::try_join!(up, down)?;
-    Ok(())
+    let up_task = tokio::spawn(up);
+    let down_result = down.await;
+    let up_result = up_task.await.map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
+    up_result?;
+    down_result
 }
 
 fn client_config() -> io::Result<quinn::ClientConfig> {
