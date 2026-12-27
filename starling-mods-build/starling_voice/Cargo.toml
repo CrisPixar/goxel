@@ -12,3 +12,5 @@ ring = "0.17"
 # Pure-Rust Opus, already in sunrise-mod-deps' allowlist for voice chat.
 rusty-opus = "1"
 log = "0.4"
+
+[workspace]
