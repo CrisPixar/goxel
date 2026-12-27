@@ -1,5 +1,5 @@
-run: https://github.com/CrisPixar/goxel/actions/runs/52133940375
-commit: d588067bbf3405da8a7564649b9c29cdbcf413a6
+run: https://github.com/CrisPixar/goxel/actions/runs/52134931070
+commit: ffd9dde1d269d496f857e8e96a35825e9c8437e9
 ===== starling_voice =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 starling_voice: pinned build failed, repinning to latest published SDK
@@ -13,68 +13,9 @@ pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 starling_tunnel: pinned build failed, repinning to latest published SDK
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
 starling_tunnel: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
-starling_tunnel: FAILED even after repin
-[1m[92m   Compiling[0m slab v0.4.12
-[1m[92m   Compiling[0m tokio v1.53.3
-[1m[92m   Compiling[0m webpki-roots v1.0.10
-[1m[92m   Compiling[0m log v0.4.34
-[1m[92m   Compiling[0m rustls-webpki v0.103.16
-[1m[92m   Compiling[0m quinn-proto v0.11.19
-[1m[92m   Compiling[0m sunrise-registry-shared v0.0.0 (/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-5263aafabfbe4f7d/stage-183dcdd1aa5301b5/native-shared/registry)
-[1m[92m   Compiling[0m mod-starling_tunnel v0.1.0 (/home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/prebuilt-build/814d486a7338-5263aafabfbe4f7d/stage-183dcdd1aa5301b5/native-api/starling_tunnel)
-[1m[91merror[0m: could not compile `mod-starling_tunnel` (lib) due to 3 previous errors
-error[E0597]: `tcp` does not live long enough
-   --> /tmp/starling_tunnel-src/src/session.rs:264:41
-    |
-263 |     let mut tcp = tokio::net::TcpStream::connect(("127.0.0.1", local_port)).await?;
-    |         ------- binding `tcp` declared here
-264 |     let (mut tcp_read, mut tcp_write) = tcp.split();
-    |                                         ^^^ borrowed value does not live long enough
-...
-274 |     let up_task = tokio::spawn(up);
-    |                   ---------------- argument requires that `tcp` is borrowed for `'static`
-...
-279 | }
-    | - `tcp` dropped here while still borrowed
-    |
-note: requirement that the value outlives `'static` introduced here
-   --> /home/runner/.cache/sunrise-mod/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.3/src/task/spawn.rs:176:28
-    |
-176 |         F: Future + Send + 'static,
-    |                            ^^^^^^^
-
-error[E0373]: async block may outlive the current function, but it borrows `tcp_write`, which is owned by the current function
-   --> /tmp/starling_tunnel-src/src/session.rs:265:14
-    |
-265 |     let up = async {
-    |              ^^^^^ may outlive borrowed value `tcp_write`
-266 |         tokio::io::copy(recv, &mut tcp_write).await?;
-    |                                    --------- `tcp_write` is borrowed here
-    |
-    = note: async blocks are not executed immediately and must either take a reference or ownership of outside variables they use
-help: to force the async block to take ownership of `tcp_write` (and any other referenced variables), use the `move` keyword
-    |
-265 |     let up = async move {
-    |                    ++++
-
-error[E0521]: borrowed data escapes outside of function
-   --> /tmp/starling_tunnel-src/src/session.rs:274:19
-    |
-260 |     recv: &mut quinn::RecvStream,
-    |     ----  - let's call the lifetime of this reference `'1`
-    |     |
-    |     `recv` is a reference that is only valid in the function body
-...
-274 |     let up_task = tokio::spawn(up);
-    |                   ^^^^^^^^^^^^^^^^
-    |                   |
-    |                   `recv` escapes the function body here
-    |                   argument requires that `'1` must outlive `'static`
-
-Some errors have detailed explanations: E0373, E0521, E0597.
-For more information about an error, try `rustc --explain E0373`.
-Build log: /home/runner/.cache/sunrise-mod/work/starling_tunnel-344f2677e05a/build.log
+starling_tunnel: built after repin to nightly
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+'/tmp/starling_tunnel-src/target/sunrise-mod/starling_tunnel.smod' -> 'starling-mods-build/built/starling_tunnel.smod'
 ===== toughasnails =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
 toughasnails: pinned build failed, repinning to latest published SDK
@@ -83,10 +24,10 @@ toughasnails: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
 toughasnails: built after repin to nightly
 pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 '/tmp/toughasnails-src/target/sunrise-mod/toughasnails.smod' -> 'starling-mods-build/built/toughasnails.smod'
-total 108
-drwxr-xr-x 2 runner runner  4096 Dec 27 15:58 .
-drwxr-xr-x 6 runner runner  4096 Dec 27 15:58 ..
--rw-r--r-- 1 runner runner  5506 Dec 27 16:04 BUILD-LOG.txt
--rw-r--r-- 1 runner runner 25626 Dec 27 15:58 starling_tunnel.smod
--rw-r--r-- 1 runner runner 26049 Dec 27 16:04 starling_voice.smod
--rw-r--r-- 1 runner runner 33839 Dec 27 16:04 toughasnails.smod
+total 104
+drwxr-xr-x 2 runner runner  4096 Dec 27 16:06 .
+drwxr-xr-x 6 runner runner  4096 Dec 27 16:06 ..
+-rw-r--r-- 1 runner runner  2432 Dec 27 16:14 BUILD-LOG.txt
+-rw-r--r-- 1 runner runner 25690 Dec 27 16:14 starling_tunnel.smod
+-rw-r--r-- 1 runner runner 26049 Dec 27 16:14 starling_voice.smod
+-rw-r--r-- 1 runner runner 33839 Dec 27 16:14 toughasnails.smod
