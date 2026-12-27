@@ -1,0 +1,113 @@
+name: Build Starling mods (.smod)
+
+# Builds the three native Starling mods in starling-mods-build/ into .smod
+# packages with the in-repo cargo-sunrise-mod tool, uploads them as artifacts
+# and commits them back to this branch under starling-mods-build/built/ so
+# they can be downloaded without an Actions artifact token.
+# Each mod is first built against its pinned build (c4ec6da); if that SDK is
+# unavailable, the mod is repinned to the current nightly and built again.
+# The build each .smod ended up pinned to is recorded in built/BUILD-LOG.txt.
+
+on:
+  push:
+    branches: [kor/starling-mods-build]
+    paths:
+      - 'starling-mods-build/**'
+      - '.github/workflows/build-starling-mods.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-starling-mods
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kor/starling-mods-build
+
+      - name: Pinned Rust version
+        id: rust
+        shell: bash
+        run: echo "version=$(cat tools/ci/rust-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.rust.outputs.version }}
+
+      - name: Build cargo-sunrise-mod tool
+        shell: bash
+        run: |
+          cargo build --release -p cargo-sunrise-mod
+          echo "$GITHUB_WORKSPACE/target/release" >> "$GITHUB_PATH"
+          ./target/release/cargo-sunrise-mod --version || true
+
+      - name: Build mods
+        shell: bash
+        run: |
+          set -u
+          mkdir -p starling-mods-build/built
+          LOG=starling-mods-build/built/BUILD-LOG.txt
+          : > "$LOG"
+          echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$LOG"
+          echo "commit: $GITHUB_SHA" >> "$LOG"
+          fail=0
+          for mod in starling_voice starling_tunnel toughasnails; do
+            dir="starling-mods-build/$mod"
+            echo "===== $mod =====" | tee -a "$LOG"
+            echo "pin before: $(grep -E '^sunrise' "$dir/sunrise-mod.toml" || echo none)" >> "$LOG"
+            ok=0
+            if (cd "$dir" && cargo sunrise-mod build) > "/tmp/$mod-build.log" 2>&1; then
+              ok=1
+              echo "$mod: built against pinned build" >> "$LOG"
+            else
+              echo "$mod: pinned build failed, repinning to current nightly" >> "$LOG"
+              tail -n 30 "/tmp/$mod-build.log" >> "$LOG"
+              if (cd "$dir" && cargo sunrise-mod pin) >> "/tmp/$mod-build.log" 2>&1 \
+                 && (cd "$dir" && cargo sunrise-mod build) >> "/tmp/$mod-build.log" 2>&1; then
+                ok=1
+                echo "$mod: built after repin to nightly" >> "$LOG"
+              else
+                echo "$mod: FAILED even after repin" >> "$LOG"
+                tail -n 60 "/tmp/$mod-build.log" >> "$LOG"
+              fi
+            fi
+            echo "pin after: $(grep -E '^sunrise' "$dir/sunrise-mod.toml" || echo none)" >> "$LOG"
+            if [ "$ok" = 1 ]; then
+              cp -v "$dir"/target/sunrise-mod/*.smod starling-mods-build/built/ >> "$LOG" 2>&1 || ok=0
+            fi
+            [ "$ok" = 1 ] || fail=1
+            echo "--- tail of $mod build log ---"
+            tail -n 20 "/tmp/$mod-build.log"
+          done
+          ls -la starling-mods-build/built/ | tee -a "$LOG"
+          cat "$LOG"
+          exit $fail
+
+      - name: Upload .smod artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: starling-mods-smod
+          path: starling-mods-build/built/
+          if-no-files-found: warn
+
+      - name: Commit built .smod back to branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f starling-mods-build/built/
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git commit -m "ci: built Starling mods .smod [skip ci]"
+            git push origin HEAD:kor/starling-mods-build
+          fi

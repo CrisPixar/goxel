@@ -1,0 +1,19 @@
+[package]
+name = "mod-starling_tunnel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+# QUIC to the e4mc relay. quinn is in sunrise-mod-deps' allowlist
+# ("relays such as e4mc's"); tokio and rustls/webpki-roots are already in
+# the game's Cargo.lock.
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+webpki-roots = "1"
+log = "0.4"
+
+[dev-dependencies]
+rcgen = "0.14"

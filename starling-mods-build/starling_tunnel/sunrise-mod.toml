@@ -1,0 +1,11 @@
+id = "starling_tunnel"
+name = "Starling Tunnel (e4mc compatible)"
+version = "0.1.0"
+description = "Clean-room e4mc-compatible client: publishes your world through the public e4mc relay with a *.e4mc.link address friends can join from vanilla Minecraft. Not affiliated with e4mc."
+authors = ["Starling port"]
+license = "MIT OR Apache-2.0"
+side = "client"
+
+[native]
+game = "26.3"
+sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"

@@ -1,0 +1,14 @@
+[package]
+name = "mod-toughasnails"
+version = "0.2.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# In a released project this path is .sunrise/sdk/api/crates/sunrise-mod-api,
+# fetched by cargo sunrise-mod. Locally we compile against the goxel checkout.
+# Local dev against the goxel checkout: path = "../../../goxel-check/crates/sunrise-mod-api"
+# (cargo test --offline with goxel Cargo.lock copied in; verified 2026-12-27, 10 tests green).
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }

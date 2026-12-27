@@ -1,0 +1,18 @@
+id = "toughasnails"
+name = "Tough As Nails (Starling port)"
+version = "0.2.0"
+description = "Tough As Nails port for Sunrise/Starling: content declarations plus native thirst/temperature logic, drinking and HUD. Original mod by Adubbz and Forstride."
+authors = ["Adubbz", "Forstride", "Starling port"]
+license = "All Rights Reserved"
+homepage = "https://www.curseforge.com/minecraft/mc-mods/tough-as-nails"
+side = "both"
+
+[[jar]]
+id = "toughasnails"
+version = "21.11.0.17"
+sha512 = "a746c8f790396b1c8d0db803758f3256f7e032db891b4d071cc6775d6808637689091ec3e6d1f68bf7ac766b5df0f47e60035c55adfa864e4ee761098b3d5fed"
+
+[native]
+game = "26.3"
+sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+# Pin is written by cargo sunrise-mod pin/build against the target game build.

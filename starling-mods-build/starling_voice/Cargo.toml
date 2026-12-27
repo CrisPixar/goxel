@@ -1,0 +1,14 @@
+[package]
+name = "mod-starling_voice"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+# AES-128-GCM for the voice UDP wire format. ring is already in the game's
+# Cargo.lock (rustls), so staging should accept it on the game's version line.
+ring = "0.17"
+# Pure-Rust Opus, already in sunrise-mod-deps' allowlist for voice chat.
+rusty-opus = "1"
+log = "0.4"
