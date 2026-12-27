@@ -222,7 +222,7 @@ async fn run_once(shared: &Arc<Shared>, config: &Config) -> io::Result<()> {
                     let guests = guests.clone();
                     tokio::spawn(async move {
                         guests.guests.fetch_add(1, Ordering::SeqCst);
-                        let result = bridge(&mut send, &mut recv, local_port).await;
+                        let result = bridge(send, recv, local_port).await;
                         guests.guests.fetch_sub(1, Ordering::SeqCst);
                         if let Err(e) = result {
                             log::debug!("[starling_tunnel] guest bridge ended: {e}");
@@ -256,18 +256,18 @@ async fn run_once(shared: &Arc<Shared>, config: &Config) -> io::Result<()> {
 }
 
 async fn bridge(
-    send: &mut quinn::SendStream,
-    recv: &mut quinn::RecvStream,
+    mut send: quinn::SendStream,
+    mut recv: quinn::RecvStream,
     local_port: u16,
 ) -> io::Result<()> {
-    let mut tcp = tokio::net::TcpStream::connect(("127.0.0.1", local_port)).await?;
-    let (mut tcp_read, mut tcp_write) = tcp.split();
-    let up = async {
-        tokio::io::copy(recv, &mut tcp_write).await?;
+    let tcp = tokio::net::TcpStream::connect(("127.0.0.1", local_port)).await?;
+    let (mut tcp_read, mut tcp_write) = tcp.into_split();
+    let up = async move {
+        tokio::io::copy(&mut recv, &mut tcp_write).await?;
         tokio::io::AsyncWriteExt::shutdown(&mut tcp_write).await
     };
-    let down = async {
-        tokio::io::copy(&mut tcp_read, send).await?;
+    let down = async move {
+        tokio::io::copy(&mut tcp_read, &mut send).await?;
         let _ = send.finish();
         Ok::<(), io::Error>(())
     };
