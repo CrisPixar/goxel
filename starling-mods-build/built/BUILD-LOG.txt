@@ -1,30 +1,57 @@
-run: https://github.com/CrisPixar/goxel/actions/runs/52127492626
-commit: 02bf648914d96603afacb45a22a1dac3030d75e6
+run: https://github.com/CrisPixar/goxel/actions/runs/52128400694
+commit: 9401cb77d299cffd3c0a14a6aff0158a39322d04
 ===== starling_voice =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
-starling_voice: pinned build failed, repinning to current nightly
+starling_voice: pinned build failed, repinning to latest published SDK
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+starling_voice: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
 starling_voice: FAILED even after repin
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-pin after: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+Starling Voice (Simple Voice Chat compatible client), from 814d486 to 814d486: none of the 187 items it uses changed.
+Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
+error: Cargo.lock did not follow the new pin: /home/runner/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo failed: error: current package believes it's in a workspace when it's not:
+current:   /home/runner/work/goxel/goxel/starling-mods-build/starling_voice/Cargo.toml
+workspace: /home/runner/work/goxel/goxel/Cargo.toml
+
+this may be fixable by adding `starling-mods-build/starling_voice` to the `workspace.members` array of the manifest located at: /home/runner/work/goxel/goxel/Cargo.toml
+Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
+Run `cargo sunrise-mod pin 814d486a73389a36d02a4e5b1e04e43edd13a439` again once that is fixed.
+pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 ===== starling_tunnel =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
-starling_tunnel: pinned build failed, repinning to current nightly
+starling_tunnel: pinned build failed, repinning to latest published SDK
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+starling_tunnel: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
 starling_tunnel: FAILED even after repin
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-pin after: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
+Starling Tunnel (e4mc compatible), from 814d486 to 814d486: none of the 117 items it uses changed.
+Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
+error: Cargo.lock did not follow the new pin: /home/runner/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo failed: error: current package believes it's in a workspace when it's not:
+current:   /home/runner/work/goxel/goxel/starling-mods-build/starling_tunnel/Cargo.toml
+workspace: /home/runner/work/goxel/goxel/Cargo.toml
+
+this may be fixable by adding `starling-mods-build/starling_tunnel` to the `workspace.members` array of the manifest located at: /home/runner/work/goxel/goxel/Cargo.toml
+Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
+Run `cargo sunrise-mod pin 814d486a73389a36d02a4e5b1e04e43edd13a439` again once that is fixed.
+pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 ===== toughasnails =====
 pin before: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
-toughasnails: pinned build failed, repinning to current nightly
+toughasnails: pinned build failed, repinning to latest published SDK
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
+toughasnails: latest SDK build 814d486a73389a36d02a4e5b1e04e43edd13a439
 toughasnails: FAILED even after repin
 error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-error: game build c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1 has no signed SDK (release sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1): sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: https://github.com/sunrise-org/sunrise/releases/download/sdk-c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1/SHA256SUMS: HTTP 404
-pin after: sunrise = "c4ec6da4bf147b4b3d0a255c727d4f2ed08083a1"
-total 12
-drwxr-xr-x 2 runner runner 4096 Dec 27 15:12 .
-drwxr-xr-x 6 runner runner 4096 Dec 27 15:12 ..
--rw-r--r-- 1 runner runner 3714 Dec 27 15:12 BUILD-LOG.txt
+Tough As Nails (Starling port), from 814d486 to 814d486: none of the 105 items it uses changed.
+Pinned to Sunrise 814d486a73389a36d02a4e5b1e04e43edd13a439
+error: Cargo.lock did not follow the new pin: /home/runner/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo failed: error: current package believes it's in a workspace when it's not:
+current:   /home/runner/work/goxel/goxel/starling-mods-build/toughasnails/Cargo.toml
+workspace: /home/runner/work/goxel/goxel/Cargo.toml
+
+this may be fixable by adding `starling-mods-build/toughasnails` to the `workspace.members` array of the manifest located at: /home/runner/work/goxel/goxel/Cargo.toml
+Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
+Run `cargo sunrise-mod pin 814d486a73389a36d02a4e5b1e04e43edd13a439` again once that is fixed.
+pin after: sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+total 16
+drwxr-xr-x 2 runner runner 4096 Dec 27 15:13 .
+drwxr-xr-x 6 runner runner 4096 Dec 27 15:13 ..
+-rw-r--r-- 1 runner runner 5779 Dec 27 15:19 BUILD-LOG.txt
